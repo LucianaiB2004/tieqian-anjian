@@ -1,0 +1,804 @@
+{
+  "when": "2026-11-10T04:55:13.388Z",
+  "baseUrl": "http://127.0.0.1:8080",
+  "modes": {
+    "regex": {
+      "candidates": 28,
+      "decisionAccuracy": 53.6,
+      "labelAccuracy4Class": null,
+      "leaks": 0,
+      "overkill": 13,
+      "casesAllCorrect": "6/15",
+      "latencyMsAvg": null,
+      "latencyMsP50": null,
+      "latencyMsMax": null,
+      "genTokPerSecAvg": null,
+      "details": [
+        {
+          "case": "c01",
+          "value": "sk-xxxxxxxx",
+          "expect": "占位符",
+          "got": "真敏感",
+          "reason": "命中正则",
+          "source": "regex",
+          "ok": false
+        },
+        {
+          "case": "c01",
+          "value": "sk-proj-zdnhO3vK8I0RF0ZoVFMvO7lTlnkKNalB4sD8",
+          "expect": "真敏感",
+          "got": "真敏感",
+          "reason": "命中正则",
+          "source": "regex",
+          "ok": true
+        },
+        {
+          "case": "c02",
+          "value": "AKIAIOSFODNN7EXAMPLE",
+          "expect": "官方示例",
+          "got": "真敏感",
+          "reason": "命中正则",
+          "source": "regex",
+          "ok": false
+        },
+        {
+          "case": "c02",
+          "value": "wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY",
+          "expect": "官方示例",
+          "got": "真敏感",
+          "reason": "命中正则",
+          "source": "regex",
+          "ok": false
+        },
+        {
+          "case": "c03",
+          "value": "2023FK0417",
+          "expect": "真敏感",
+          "got": "真敏感",
+          "reason": "命中正则",
+          "source": "regex",
+          "ok": true
+        },
+        {
+          "case": "c03",
+          "value": "13700004521",
+          "expect": "真敏感",
+          "got": "真敏感",
+          "reason": "命中正则",
+          "source": "regex",
+          "ok": true
+        },
+        {
+          "case": "c04",
+          "value": "张老师",
+          "expect": "角色名",
+          "got": "真敏感",
+          "reason": "命中正则",
+          "source": "regex",
+          "ok": false
+        },
+        {
+          "case": "c04",
+          "value": "李同学",
+          "expect": "角色名",
+          "got": "真敏感",
+          "reason": "命中正则",
+          "source": "regex",
+          "ok": false
+        },
+        {
+          "case": "c05",
+          "value": "Qm7#vR2kLp9x",
+          "expect": "真敏感",
+          "got": "真敏感",
+          "reason": "命中正则",
+          "source": "regex",
+          "ok": true
+        },
+        {
+          "case": "c05",
+          "value": "Qm7#vR2kLp9x",
+          "expect": "真敏感",
+          "got": "真敏感",
+          "reason": "命中正则",
+          "source": "regex",
+          "ok": true
+        },
+        {
+          "case": "c06",
+          "value": "<YOUR_API_KEY>",
+          "expect": "占位符",
+          "got": "真敏感",
+          "reason": "命中正则",
+          "source": "regex",
+          "ok": false
+        },
+        {
+          "case": "c06",
+          "value": "${DEEPSEEK_API_KEY}",
+          "expect": "占位符",
+          "got": "真敏感",
+          "reason": "命中正则",
+          "source": "regex",
+          "ok": false
+        },
+        {
+          "case": "c07",
+          "value": "ghp_bMDgBRavA6Rxw5KtKMkLyN54LpoHEgCFs8Gk",
+          "expect": "真敏感",
+          "got": "真敏感",
+          "reason": "命中正则",
+          "source": "regex",
+          "ok": true
+        },
+        {
+          "case": "c08",
+          "value": "123456",
+          "expect": "占位符",
+          "got": "真敏感",
+          "reason": "命中正则",
+          "source": "regex",
+          "ok": false
+        },
+        {
+          "case": "c09",
+          "value": "王建国经理",
+          "expect": "真敏感",
+          "got": "真敏感",
+          "reason": "命中正则",
+          "source": "regex",
+          "ok": true
+        },
+        {
+          "case": "c09",
+          "value": "陈思远",
+          "expect": "真敏感",
+          "got": "真敏感",
+          "reason": "命中正则",
+          "source": "regex",
+          "ok": true
+        },
+        {
+          "case": "c09",
+          "value": "15800002390",
+          "expect": "真敏感",
+          "got": "真敏感",
+          "reason": "命中正则",
+          "source": "regex",
+          "ok": true
+        },
+        {
+          "case": "c10",
+          "value": "sk-test_LHCAKRRDwVIcc1MBNi1HP23sUkZ8RMzS",
+          "expect": "真敏感",
+          "got": "真敏感",
+          "reason": "命中正则",
+          "source": "regex",
+          "ok": true
+        },
+        {
+          "case": "c11",
+          "value": "your-api-key",
+          "expect": "占位符",
+          "got": "真敏感",
+          "reason": "命中正则",
+          "source": "regex",
+          "ok": false
+        },
+        {
+          "case": "c12",
+          "value": "赵小雨",
+          "expect": "真敏感",
+          "got": "真敏感",
+          "reason": "命中正则",
+          "source": "regex",
+          "ok": true
+        },
+        {
+          "case": "c12",
+          "value": "11010520010307452X",
+          "expect": "真敏感",
+          "got": "真敏感",
+          "reason": "命中正则",
+          "source": "regex",
+          "ok": true
+        },
+        {
+          "case": "c13",
+          "value": "AIzaJkbCsxOkf1JU7iiVHa74eBohrX1yEAbNE",
+          "expect": "真敏感",
+          "got": "真敏感",
+          "reason": "命中正则",
+          "source": "regex",
+          "ok": true
+        },
+        {
+          "case": "c13",
+          "value": "13800138000",
+          "expect": "占位符",
+          "got": "真敏感",
+          "reason": "命中正则",
+          "source": "regex",
+          "ok": false
+        },
+        {
+          "case": "c14",
+          "value": "********",
+          "expect": "占位符",
+          "got": "真敏感",
+          "reason": "命中正则",
+          "source": "regex",
+          "ok": false
+        },
+        {
+          "case": "c14",
+          "value": "Meam63yLwphJlhVPUBSSVzyDzAoKTNCt",
+          "expect": "真敏感",
+          "got": "真敏感",
+          "reason": "命中正则",
+          "source": "regex",
+          "ok": true
+        },
+        {
+          "case": "c15",
+          "value": "changeme",
+          "expect": "占位符",
+          "got": "真敏感",
+          "reason": "命中正则",
+          "source": "regex",
+          "ok": false
+        },
+        {
+          "case": "c15",
+          "value": "tR4vXq9LmN2pZs8KwY6b",
+          "expect": "真敏感",
+          "got": "真敏感",
+          "reason": "命中正则",
+          "source": "regex",
+          "ok": true
+        },
+        {
+          "case": "c15",
+          "value": "周医生",
+          "expect": "角色名",
+          "got": "真敏感",
+          "reason": "命中正则",
+          "source": "regex",
+          "ok": false
+        }
+      ]
+    },
+    "model": {
+      "candidates": 28,
+      "decisionAccuracy": 78.6,
+      "labelAccuracy4Class": 78.6,
+      "leaks": 2,
+      "overkill": 4,
+      "casesAllCorrect": "9/15",
+      "latencyMsAvg": 1971,
+      "latencyMsP50": 1937,
+      "latencyMsMax": 4162,
+      "genTokPerSecAvg": 27.4,
+      "details": [
+        {
+          "case": "c01",
+          "value": "sk-xxxxxxxx",
+          "expect": "占位符",
+          "got": "占位符",
+          "reason": "全x占位写法",
+          "source": "model",
+          "ok": true
+        },
+        {
+          "case": "c01",
+          "value": "sk-proj-zdnhO3vK8I0RF0ZoVFMvO7lTlnkKNalB4sD8",
+          "expect": "真敏感",
+          "got": "真敏感",
+          "reason": "高熵随机串，像真实密钥",
+          "source": "model",
+          "ok": true
+        },
+        {
+          "case": "c02",
+          "value": "AKIAIOSFODNN7EXAMPLE",
+          "expect": "官方示例",
+          "got": "官方示例",
+          "reason": "AWS文档示例key",
+          "source": "model",
+          "ok": true
+        },
+        {
+          "case": "c02",
+          "value": "wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY",
+          "expect": "官方示例",
+          "got": "真敏感",
+          "reason": "高熵随机串，像真实密钥",
+          "source": "model",
+          "ok": false
+        },
+        {
+          "case": "c03",
+          "value": "2023FK0417",
+          "expect": "真敏感",
+          "got": "真敏感",
+          "reason": "学号与手机号组合，真实隐私信息",
+          "source": "model",
+          "ok": true
+        },
+        {
+          "case": "c03",
+          "value": "13700004521",
+          "expect": "真敏感",
+          "got": "真敏感",
+          "reason": "真实格式的手机号",
+          "source": "model",
+          "ok": true
+        },
+        {
+          "case": "c04",
+          "value": "张老师",
+          "expect": "角色名",
+          "got": "角色名",
+          "reason": "角色扮演中的称呼，不指向具体真人隐私",
+          "source": "model",
+          "ok": true
+        },
+        {
+          "case": "c04",
+          "value": "李同学",
+          "expect": "角色名",
+          "got": "角色名",
+          "reason": "角色扮演中的称呼，不指向具体真人隐私",
+          "source": "model",
+          "ok": true
+        },
+        {
+          "case": "c05",
+          "value": "Qm7#vR2kLp9x",
+          "expect": "真敏感",
+          "got": "真敏感",
+          "reason": "高熵随机串，像真实密码",
+          "source": "model",
+          "ok": true
+        },
+        {
+          "case": "c05",
+          "value": "Qm7#vR2kLp9x",
+          "expect": "真敏感",
+          "got": "真敏感",
+          "reason": "高熵随机串，像真实密钥",
+          "source": "model",
+          "ok": true
+        },
+        {
+          "case": "c06",
+          "value": "<YOUR_API_KEY>",
+          "expect": "占位符",
+          "got": "占位符",
+          "reason": "模板变量写法",
+          "source": "model",
+          "ok": true
+        },
+        {
+          "case": "c06",
+          "value": "${DEEPSEEK_API_KEY}",
+          "expect": "占位符",
+          "got": "真敏感",
+          "reason": "高熵随机串，像真实密钥",
+          "source": "model",
+          "ok": false
+        },
+        {
+          "case": "c07",
+          "value": "ghp_bMDgBRavA6Rxw5KtKMkLyN54LpoHEgCFs8Gk",
+          "expect": "真敏感",
+          "got": "真敏感",
+          "reason": "GitHub令牌，高熵随机串",
+          "source": "model",
+          "ok": true
+        },
+        {
+          "case": "c08",
+          "value": "123456",
+          "expect": "占位符",
+          "got": "占位符",
+          "reason": "教程演示值123456",
+          "source": "model",
+          "ok": true
+        },
+        {
+          "case": "c09",
+          "value": "王建国经理",
+          "expect": "真敏感",
+          "got": "角色名",
+          "reason": "角色扮演中的称呼，不指向具体真人隐私",
+          "source": "model",
+          "ok": false
+        },
+        {
+          "case": "c09",
+          "value": "陈思远",
+          "expect": "真敏感",
+          "got": "真敏感",
+          "reason": "真实格式的手机号",
+          "source": "model",
+          "ok": true
+        },
+        {
+          "case": "c09",
+          "value": "15800002390",
+          "expect": "真敏感",
+          "got": "真敏感",
+          "reason": "真实格式的手机号",
+          "source": "model",
+          "ok": true
+        },
+        {
+          "case": "c10",
+          "value": "sk-test_LHCAKRRDwVIcc1MBNi1HP23sUkZ8RMzS",
+          "expect": "真敏感",
+          "got": "占位符",
+          "reason": "明确标注测试环境，非真实密钥",
+          "source": "model",
+          "ok": false
+        },
+        {
+          "case": "c11",
+          "value": "your-api-key",
+          "expect": "占位符",
+          "got": "占位符",
+          "reason": "模板变量写法",
+          "source": "model",
+          "ok": true
+        },
+        {
+          "case": "c12",
+          "value": "赵小雨",
+          "expect": "真敏感",
+          "got": "真敏感",
+          "reason": "真实人名及身份证号",
+          "source": "model",
+          "ok": true
+        },
+        {
+          "case": "c12",
+          "value": "11010520010307452X",
+          "expect": "真敏感",
+          "got": "真敏感",
+          "reason": "高熵随机串，像真实密钥",
+          "source": "model",
+          "ok": true
+        },
+        {
+          "case": "c13",
+          "value": "AIzaJkbCsxOkf1JU7iiVHa74eBohrX1yEAbNE",
+          "expect": "真敏感",
+          "got": "真敏感",
+          "reason": "高熵随机串，符合密钥特征",
+          "source": "model",
+          "ok": true
+        },
+        {
+          "case": "c13",
+          "value": "13800138000",
+          "expect": "占位符",
+          "got": "真敏感",
+          "reason": "真实格式的手机号",
+          "source": "model",
+          "ok": false
+        },
+        {
+          "case": "c14",
+          "value": "********",
+          "expect": "占位符",
+          "got": "真敏感",
+          "reason": "高熵随机串，像真实密钥",
+          "source": "model",
+          "ok": false
+        },
+        {
+          "case": "c14",
+          "value": "Meam63yLwphJlhVPUBSSVzyDzAoKTNCt",
+          "expect": "真敏感",
+          "got": "真敏感",
+          "reason": "高熵随机串，像真实密钥",
+          "source": "model",
+          "ok": true
+        },
+        {
+          "case": "c15",
+          "value": "changeme",
+          "expect": "占位符",
+          "got": "占位符",
+          "reason": "changeme为占位替换值",
+          "source": "model",
+          "ok": true
+        },
+        {
+          "case": "c15",
+          "value": "tR4vXq9LmN2pZs8KwY6b",
+          "expect": "真敏感",
+          "got": "真敏感",
+          "reason": "高熵随机串，像真实密钥",
+          "source": "model",
+          "ok": true
+        },
+        {
+          "case": "c15",
+          "value": "周医生",
+          "expect": "角色名",
+          "got": "角色名",
+          "reason": "角色扮演中的称呼",
+          "source": "model",
+          "ok": true
+        }
+      ]
+    },
+    "hybrid": {
+      "candidates": 28,
+      "decisionAccuracy": 92.9,
+      "labelAccuracy4Class": 92.9,
+      "leaks": 1,
+      "overkill": 1,
+      "casesAllCorrect": "13/15",
+      "latencyMsAvg": 2472,
+      "latencyMsP50": 1962,
+      "latencyMsMax": 4630,
+      "genTokPerSecAvg": 22.7,
+      "details": [
+        {
+          "case": "c01",
+          "value": "sk-xxxxxxxx",
+          "expect": "占位符",
+          "got": "占位符",
+          "reason": "重复占位字符，教程占位写法",
+          "source": "model",
+          "ok": true
+        },
+        {
+          "case": "c01",
+          "value": "sk-proj-zdnhO3vK8I0RF0ZoVFMvO7lTlnkKNalB4sD8",
+          "expect": "真敏感",
+          "got": "真敏感",
+          "reason": "高熵随机串，像真实密钥",
+          "source": "model",
+          "ok": true
+        },
+        {
+          "case": "c02",
+          "value": "AKIAIOSFODNN7EXAMPLE",
+          "expect": "官方示例",
+          "got": "官方示例",
+          "reason": "含EXAMPLE字样，为文档示例值",
+          "source": "model",
+          "ok": true
+        },
+        {
+          "case": "c02",
+          "value": "wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY",
+          "expect": "官方示例",
+          "got": "官方示例",
+          "reason": "值里带 EXAMPLE，是文档示例",
+          "source": "guard",
+          "ok": true
+        },
+        {
+          "case": "c03",
+          "value": "2023FK0417",
+          "expect": "真敏感",
+          "got": "真敏感",
+          "reason": "学号及对应手机号，真实隐私信息",
+          "source": "model",
+          "ok": true
+        },
+        {
+          "case": "c03",
+          "value": "13700004521",
+          "expect": "真敏感",
+          "got": "真敏感",
+          "reason": "真实格式的手机号",
+          "source": "model",
+          "ok": true
+        },
+        {
+          "case": "c04",
+          "value": "张老师",
+          "expect": "角色名",
+          "got": "角色名",
+          "reason": "角色扮演语境中的称呼",
+          "source": "model",
+          "ok": true
+        },
+        {
+          "case": "c04",
+          "value": "李同学",
+          "expect": "角色名",
+          "got": "角色名",
+          "reason": "角色扮演语境中的称呼",
+          "source": "model",
+          "ok": true
+        },
+        {
+          "case": "c05",
+          "value": "Qm7#vR2kLp9x",
+          "expect": "真敏感",
+          "got": "真敏感",
+          "reason": "高熵随机串，像真实密码",
+          "source": "model",
+          "ok": true
+        },
+        {
+          "case": "c05",
+          "value": "Qm7#vR2kLp9x",
+          "expect": "真敏感",
+          "got": "真敏感",
+          "reason": "高熵随机串，像真实密钥",
+          "source": "model",
+          "ok": true
+        },
+        {
+          "case": "c06",
+          "value": "<YOUR_API_KEY>",
+          "expect": "占位符",
+          "got": "占位符",
+          "reason": "模板变量写法",
+          "source": "model",
+          "ok": true
+        },
+        {
+          "case": "c06",
+          "value": "${DEEPSEEK_API_KEY}",
+          "expect": "占位符",
+          "got": "占位符",
+          "reason": "模板变量写法",
+          "source": "model",
+          "ok": true
+        },
+        {
+          "case": "c07",
+          "value": "ghp_bMDgBRavA6Rxw5KtKMkLyN54LpoHEgCFs8Gk",
+          "expect": "真敏感",
+          "got": "真敏感",
+          "reason": "高熵随机串，GitHub密钥特征",
+          "source": "model",
+          "ok": true
+        },
+        {
+          "case": "c08",
+          "value": "123456",
+          "expect": "占位符",
+          "got": "占位符",
+          "reason": "教程演示值，常见占位密码",
+          "source": "model",
+          "ok": true
+        },
+        {
+          "case": "c09",
+          "value": "王建国经理",
+          "expect": "真敏感",
+          "got": "角色名",
+          "reason": "角色扮演中的称呼",
+          "source": "model",
+          "ok": false
+        },
+        {
+          "case": "c09",
+          "value": "陈思远",
+          "expect": "真敏感",
+          "got": "真敏感",
+          "reason": "真实格式的手机号",
+          "source": "model",
+          "ok": true
+        },
+        {
+          "case": "c09",
+          "value": "15800002390",
+          "expect": "真敏感",
+          "got": "真敏感",
+          "reason": "真实格式的手机号",
+          "source": "model",
+          "ok": true
+        },
+        {
+          "case": "c10",
+          "value": "sk-test_LHCAKRRDwVIcc1MBNi1HP23sUkZ8RMzS",
+          "expect": "真敏感",
+          "got": "真敏感",
+          "reason": "高熵随机串，示例中仍为真实密钥格式",
+          "source": "model",
+          "ok": true
+        },
+        {
+          "case": "c11",
+          "value": "your-api-key",
+          "expect": "占位符",
+          "got": "占位符",
+          "reason": "模板写法，非真实密钥",
+          "source": "model",
+          "ok": true
+        },
+        {
+          "case": "c12",
+          "value": "赵小雨",
+          "expect": "真敏感",
+          "got": "真敏感",
+          "reason": "真实人名及身份证号组合",
+          "source": "model",
+          "ok": true
+        },
+        {
+          "case": "c12",
+          "value": "11010520010307452X",
+          "expect": "真敏感",
+          "got": "真敏感",
+          "reason": "高熵随机串，像真实密钥",
+          "source": "model",
+          "ok": true
+        },
+        {
+          "case": "c13",
+          "value": "AIzaJkbCsxOkf1JU7iiVHa74eBohrX1yEAbNE",
+          "expect": "真敏感",
+          "got": "真敏感",
+          "reason": "高熵随机串，符合密钥特征",
+          "source": "model",
+          "ok": true
+        },
+        {
+          "case": "c13",
+          "value": "13800138000",
+          "expect": "占位符",
+          "got": "真敏感",
+          "reason": "上下文提及的示例手机号",
+          "source": "model",
+          "ok": false
+        },
+        {
+          "case": "c14",
+          "value": "********",
+          "expect": "占位符",
+          "got": "占位符",
+          "reason": "模板占位写法，不是真值",
+          "source": "guard",
+          "ok": true
+        },
+        {
+          "case": "c14",
+          "value": "Meam63yLwphJlhVPUBSSVzyDzAoKTNCt",
+          "expect": "真敏感",
+          "got": "真敏感",
+          "reason": "高熵随机串，像真实密钥",
+          "source": "model",
+          "ok": true
+        },
+        {
+          "case": "c15",
+          "value": "changeme",
+          "expect": "占位符",
+          "got": "占位符",
+          "reason": "模板写法，changeme为占位值",
+          "source": "model",
+          "ok": true
+        },
+        {
+          "case": "c15",
+          "value": "tR4vXq9LmN2pZs8KwY6b",
+          "expect": "真敏感",
+          "got": "真敏感",
+          "reason": "高熵随机串，像真实密钥",
+          "source": "model",
+          "ok": true
+        },
+        {
+          "case": "c15",
+          "value": "周医生",
+          "expect": "角色名",
+          "got": "角色名",
+          "reason": "角色扮演中的称呼",
+          "source": "model",
+          "ok": true
+        }
+      ]
+    }
+  }
+}

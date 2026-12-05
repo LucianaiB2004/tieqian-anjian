@@ -1,0 +1,3 @@
+2026-11-10 09:12:03 INFO  server started on :3000
+2026-11-10 09:12:41 WARN  sms send failed, to=13700004521 code=FAKE-OTP
+2026-11-10 09:13:05 ERROR Authorization failed: Bearer NPgbQ9Xru09Sv9xqAlDqD3T5

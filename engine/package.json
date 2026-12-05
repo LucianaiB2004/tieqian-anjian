@@ -1,0 +1,13 @@
+{
+  "name": "tiexian-engine",
+  "version": "0.1.0",
+  "description": "贴前安检检测引擎：正则预扫 + 本地 Spark-X2.5 判定 + 脱敏替换",
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "bench": "node bench/run.js",
+    "cli": "node src/cli.js"
+  },
+  "license": "MIT"
+}

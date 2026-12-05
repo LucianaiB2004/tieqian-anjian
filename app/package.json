@@ -1,0 +1,11 @@
+{
+  "name": "tiexian-app",
+  "version": "0.1.0",
+  "description": "贴前安检：本地 Spark-X2.5 端侧模型做粘贴前隐私安检（文本 / 文件夹 / 压缩包）",
+  "type": "module",
+  "scripts": {
+    "start": "node server/server.mjs",
+    "test": "node --test test/*.test.js ../engine/test/*.test.js"
+  },
+  "license": "MIT"
+}

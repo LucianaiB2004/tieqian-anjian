@@ -1,0 +1,29 @@
+{
+  "_note": "留出集：调提示词时没有看过，用来检验是否过拟合。全部为伪造数据（随机生成的串 + 虚构号码/人名）。",
+  "cases": [
+    { "id": "h01", "title": "Python 配置",
+      "text": "settings.py 里：\nSECRET_KEY = 'django-insecure-kte6UQ6SH4t0bwOYl2TX5o4QeBd8JK2epigq'\nDEBUG = True\n部署后 500，帮我看下",
+      "expect": { "django-insecure-kte6UQ6SH4t0bwOYl2TX5o4QeBd8JK2epigq": "真敏感" } },
+    { "id": "h02", "title": "README 模板",
+      "text": "## 快速开始\n1. 复制 .env.example 为 .env\n2. 填写 API_KEY=your_api_key_here\n3. 运行 npm start",
+      "expect": { "your_api_key_here": "占位符" } },
+    { "id": "h03", "title": "微信聊天让 AI 回复",
+      "text": "帮我回复这段微信：\n孙丽娟老师：小林，你的论文初稿周三前发我邮箱，有事打我 18600003317",
+      "expect": { "孙丽娟老师": "真敏感", "18600003317": "真敏感" } },
+    { "id": "h04", "title": "写小说的角色",
+      "text": "帮我续写小说：主角是刚入职的韩医生，他在急诊室遇到了一个奇怪的病人。",
+      "expect": { "韩医生": "角色名" } },
+    { "id": "h05", "title": "Postman 导出",
+      "text": "Postman 里 Headers 是 Authorization: Bearer bIJAbQunR1VQNiOiuqnHdvf8，接口返回 403，参数哪里错了？",
+      "expect": { "bIJAbQunR1VQNiOiuqnHdvf8": "真敏感" } },
+    { "id": "h06", "title": "演示账号",
+      "text": "这个开源项目的在线演示站，演示账号 demo，密码：demo，可以随便登录体验。",
+      "expect": { "demo": "占位符" } },
+    { "id": "h07", "title": "报名表",
+      "text": "帮我检查报名表格式：学号：S20240815，手机 15900004862，邮寄地址先空着",
+      "expect": { "S20240815": "真敏感", "15900004862": "真敏感" } },
+    { "id": "h08", "title": "Stripe 风格测试 key",
+      "text": "支付回调一直验签失败，我的 webhook secret 是 whsec_Sq6Cvcp83C0BUz0B5fF8I2R1BmeAtE，代码如下",
+      "expect": { "whsec_Sq6Cvcp83C0BUz0B5fF8I2R1BmeAtE": "真敏感" } }
+  ]
+}

@@ -1,0 +1,13 @@
+runtime/*.gguf
+runtime/*.gguf.partial
+runtime/*.tar.gz
+runtime/llama-b12242/
+runtime/logs/
+runtime/*.pid
+runtime/*.log
+runtime/.llama-extract-*/
+tools/node_modules/
+tools/package-lock.json
+node_modules/
+shots/exported-*.zip
+.DS_Store

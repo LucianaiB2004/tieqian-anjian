@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>贴前安检 · 本地 AI 隐私安检</title>
+<link rel="icon" href="assets/favicon.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <img class="logo" src="assets/logo.png" alt="">
+    <div><h1>贴前安检</h1><p class="slogan">内容不出电脑，本地模型帮你判断</p></div>
+  </div>
+  <div class="status">
+    <div class="pill" id="statusPill"><span class="dot" id="statusDot"></span><span id="statusText">正在连接本地模型…</span></div>
+    <div class="meta mono" id="statusMeta">Spark-X2.5-1.7B · — tok/s · 127.0.0.1:8080</div>
+  </div>
+</header>
+
+<main class="board">
+  <!-- ① 待检内容 -->
+  <section class="card col-input">
+    <h2><span class="num">①</span>待检内容</h2>
+    <div class="seg" role="tablist">
+      <button role="tab" data-tab="paste" class="on">粘贴文本</button>
+      <button role="tab" data-tab="folder">文件夹 / 压缩包</button>
+    </div>
+
+    <div class="pane" id="pane-paste">
+      <textarea id="pasteText" class="mono" spellcheck="false" placeholder="把准备发给云端 AI 的代码、报错日志、作业或聊天记录粘贴到这里…"></textarea>
+      <div class="row-between small">
+        <button class="link" id="fillSample">填入示例</button>
+        <span id="charCount" class="muted">0 字</span>
+      </div>
+      <button class="btn dark" id="runPaste"><svg><use href="#i-shield"/></svg>开始安检</button>
+    </div>
+
+    <div class="pane hidden" id="pane-folder">
+      <div class="drop" id="drop">
+        <div class="drop-inner" id="dropIdle">
+          <svg class="big"><use href="#i-folder"/></svg>
+          <b id="dropTitle">拖入文件夹或压缩包</b>
+          <span class="muted small">自动跳过 node_modules、.git 和二进制文件，单文件上限 1 MB</span>
+          <div class="drop-btns">
+            <button class="btn outline sm" id="pickFolder"><svg><use href="#i-folder"/></svg>选择文件夹</button>
+            <button class="btn outline sm" id="pickZip"><svg><use href="#i-zip"/></svg>选择压缩包</button>
+          </div>
+          <form class="pathrow" id="pathForm">
+            <input id="pathInput" class="mono" placeholder="或输入本机路径，如 /home/me/my-project">
+            <button class="btn outline sm">扫描</button>
+          </form>
+        </div>
+      </div>
+      <input type="file" id="folderInput" webkitdirectory multiple hidden>
+      <input type="file" id="zipInput" accept=".zip,application/zip" hidden>
+
+      <div class="job hidden" id="jobBox">
+        <div class="chip-file"><svg id="jobIcon"><use href="#i-zip"/></svg><span id="jobName" class="mono">my-project.zip</span><button class="link" id="resetJob">更换</button></div>
+        <div class="progress-label small"><span id="progLabel">已扫描 0/0 个文件</span><span id="progPhase" class="muted"></span></div>
+        <div class="bar"><i id="progBar"></i></div>
+        <ul class="tree" id="tree"></ul>
+        <p class="muted small" id="skipLine"></p>
+      </div>
+    </div>
+  </section>
+
+  <div class="flow" aria-hidden="true">»</div>
+
+  <!-- ② 逐项判定 -->
+  <section class="card col-judge">
+    <div class="card-head">
+      <h2><span class="num">②</span>逐项判定</h2>
+      <div class="toggle" id="modeToggle" role="switch" aria-checked="true">
+        <span class="switch"><i></i></span><b class="lab-model">端侧模型</b><b class="lab-regex">纯正则</b>
+      </div>
+    </div>
+    <div class="callout hidden" id="callout"></div>
+    <div class="empty" id="judgeEmpty">
+      <img id="gateImg" src="assets/gate-idle.png" alt="">
+      <p id="emptyText">把内容交给小安，它会逐项判断哪些真要替换</p>
+    </div>
+    <ul class="verdicts hidden" id="verdicts"></ul>
+  </section>
+
+  <div class="flow" aria-hidden="true">»</div>
+
+  <!-- ③ 安全预览 -->
+  <section class="card col-safe">
+    <h2><span class="num">③</span>安全预览<span class="file-tag mono" id="previewName"></span></h2>
+    <div class="diff mono" id="diff"><div class="diff-empty muted">安检完成后，这里显示替换前后的对比</div></div>
+    <div class="actions">
+      <button class="btn yellow" id="exportZip" disabled><svg><use href="#i-download"/></svg>导出脱敏压缩包</button>
+      <button class="btn outline" id="copySafe" disabled><svg><use href="#i-copy"/></svg>复制安全文本</button>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div><svg><use href="#i-shield"/></svg><span id="footStats">等待安检 · 0 字节上传</span></div>
+  <div class="muted" id="footRight"><svg><use href="#i-check"/></svg>本地完成 · 零上传</div>
+</footer>
+<div class="toast" id="toast"></div>
+
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8.5 12l2.4 2.4L15.5 9.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 12.5l2.7 2.7L16 9.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7.5A1.5 1.5 0 014.5 6H9l2 2h8.5A1.5 1.5 0 0121 9.5v8a1.5 1.5 0 01-1.5 1.5h-15A1.5 1.5 0 013 17.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-zip" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 5v4m0 2v2m0 2v4M6 9h4M6 13h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 3v4h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 8V5a1 1 0 00-1-1H5a1 1 0 00-1 1v10a1 1 0 001 1h3" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2" fill="currentColor"/><path d="M8 10.5V8a4 4 0 018 0v2.5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-dash" viewBox="0 0 24 24"><rect x="4.5" y="4.5" width="15" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="3 2.4"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M3 5.5c3-1 6-1 9 1 3-2 6-2 9-1V19c-3-1-6-1-9 1-3-2-6-2-9-1z" fill="currentColor"/><path d="M12 6.5V20" stroke="#fff" stroke-width="1.4"/></symbol>
+  <symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="currentColor"/><path d="M4 20c.8-4 4-6 8-6s7.2 2 8 6z" fill="currentColor"/></symbol>
+</svg>
+<script src="app.js" type="module"></script>
+</body>
+</html>

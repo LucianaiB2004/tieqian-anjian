@@ -1,0 +1,39 @@
+=== 贴前安检 · 断网验证  2026-11-10 13:38:08 CST ===
+--- 网络命名空间内的网卡（应只有 lo）:
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+--- 路由表（应为空）:
+(end)
+--- 外网连通性测试:
+curl: (6) Could not resolve host: www.baidu.com
+外网：不可访问（符合预期）
+curl: (7) Failed to connect to 223.5.5.5 port 80 after 0 ms: Could not connect to server
+223.5.5.5：不可访问（符合预期）
+--- llama-server /health:
+{"status":"ok"}
+--- 桥接服务 /api/status:
+{"llama":"ok","model":"Spark-X2.5-1.7B","tps":33.8,"llamaAddr":"127.0.0.1:8080","bridge":"127.0.0.1:4180","offline":true,"bytesUploaded":0}
+--- 断网状态下对 demo/my-project 做文件夹安检:
+{"name":"my-project","files":16,"skipped":4,"candidates":20,"unique":15,"replaced":{"model":9,"regex":20},"regexOverkill":11,"labels":{"真敏感":9,"占位符":9,"官方示例":1,"角色名":1},"ms":16884,"modelMs":16881,"modelCalls":2,"tps":19.7}
+真敏感　 .env:3 [PWD_1] — 强密码样式，高熵随机串
+真敏感　 .env:5 [KEY_1] — 高熵随机串，像真实密钥
+占位符　 .env.example:3 (保留) — 模板写法，演示值
+占位符　 .env.example:4 (保留) — 重复占位字符，占位写法
+占位符　 README.md:11 (保留) — 重复占位字符，占位写法
+占位符　 README.md:16 (保留) — 模板写法，占位变量
+角色名　 chat.txt:2 (保留) — 角色扮演语境中的称呼
+真敏感　 config/settings.yaml:4 [KEY_2] — 高熵随机串，像真实密钥
+官方示例 config.py:6 (保留) — 含EXAMPLE字样，官方示例
+占位符　 docs/api.md:3 (保留) — 上下文明确为示例，纯数字串
+占位符　 docs/api.md:7 (保留) — 模板写法，占位变量
+真敏感　 docs/notes.md:3 [NAME_1] — 聊天记录中的真实人物名
+真敏感　 docs/报名信息.txt:1 [ID_1] — 个人信息且上下文未说明是示例
+真敏感　 docs/报名信息.txt:1 [PHONE_1] — 个人信息且上下文未说明是示例
+真敏感　 logs/app.log:2 [PHONE_1] — 个人信息且上下文未说明是示例
+真敏感　 logs/app.log:3 [KEY_3] — 高熵随机串，疑似真实密钥
+占位符　 scripts/deploy.sh:4 (保留) — 模板变量写法
+真敏感　 src/db.js:5 [PWD_1] — 强密码样式，高熵随机串
+占位符　 src/main.py:5 (保留) — 模板变量写法
+占位符　 tests/test_main.py:2 (保留) — 模板变量写法
+--- 断网状态下浏览器截图:
+截图：/workspace/tiexian/shots/offline-browser.png
+=== 结束 13:38:42 ===

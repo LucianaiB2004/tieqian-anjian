@@ -1,0 +1,9 @@
+请将模型文件 Spark-X2.5-1.7B-Q4_K_M.gguf 放在本目录。
+
+下载页面：https://huggingface.co/XHToken/Spark-X2.5-1.7B-GGUF
+直链：https://huggingface.co/XHToken/Spark-X2.5-1.7B-GGUF/resolve/main/Spark-X2.5-1.7B-Q4_K_M.gguf
+Hugging Face commit：1f7fa33b1245c14730da39e125714ad3a327901b
+文件大小：1,107,457,856 字节
+SHA-256：902bde2522394954ac17821b3e5fd0df02defbc6944f122253f2580acf0503f4
+
+下载后请用 sha256sum 核对，应与上面完全一致。
